@@ -2237,6 +2237,40 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "POST /xhs/notes/download — 笔记下载",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-XMEDI-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/xhs/notes/download",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "xhs",
+                "notes",
+                "download"
+              ]
+            },
+            "description": "小红书笔记下载。有视频时只给一条视频，图文按原顺序给全部图片。单价 ¥0.15 / 次（成功才计费）",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note_id\": \"6a64fdfd000000000c003001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -2574,6 +2608,40 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"comment_id\": \"5333611842905301\",\n  \"page\": 1,\n  \"photo_id\": \"5237123545043874669\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /kuaishou/videos/download — 视频下载",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-XMEDI-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/kuaishou/videos/download",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "kuaishou",
+                "videos",
+                "download"
+              ]
+            },
+            "description": "快手视频下载。单价 ¥0.15 / 次（成功才计费）",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"photo_id\": \"5237123545043874669\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3123,6 +3191,40 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"page\": 1,\n  \"uid\": \"2803301701\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /weibo/posts/download — 微博下载",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-XMEDI-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/weibo/posts/download",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "weibo",
+                "posts",
+                "download"
+              ]
+            },
+            "description": "微博下载。有视频时只给一条视频，图文按原顺序给全部图片。单价 ¥0.15 / 次（成功才计费）",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mid\": \"5333611823761312\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -5191,6 +5293,40 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "POST /instagram/posts/download — 帖子下载",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-XMEDI-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/instagram/posts/download",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "instagram",
+                "posts",
+                "download"
+              ]
+            },
+            "description": "Instagram 帖子下载。有视频时只给一条视频，图文按原顺序给全部图片。单价 ¥0.15 / 次（成功才计费）",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://www.instagram.com/p/Dfa5-jix5gw/\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -5460,6 +5596,40 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"screen_name\": \"NASA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /twitter/posts/download — 帖子下载",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-XMEDI-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/twitter/posts/download",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "twitter",
+                "posts",
+                "download"
+              ]
+            },
+            "description": "X 帖子下载。有视频时只给一条视频，图文按原顺序给全部图片。单价 ¥0.15 / 次（成功才计费）",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tweet_id\": \"2121280846183137564\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
