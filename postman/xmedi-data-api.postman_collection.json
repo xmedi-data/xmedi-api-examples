@@ -2239,7 +2239,7 @@
           "response": []
         },
         {
-          "name": "POST /xhs/notes/download — 笔记下载",
+          "name": "POST /xhs/notes/media/download — 笔记媒资下载",
           "request": {
             "method": "POST",
             "header": [
@@ -2249,17 +2249,18 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/xhs/notes/download",
+              "raw": "{{base_url}}/xhs/notes/media/download",
               "host": [
                 "{{base_url}}"
               ],
               "path": [
                 "xhs",
                 "notes",
+                "media",
                 "download"
               ]
             },
-            "description": "小红书笔记下载。有视频时只给一条视频，图文按原顺序给全部图片。单价 ¥0.15 / 次（成功才计费）",
+            "description": "小红书笔记媒资下载。有视频时只给一条视频，图文按原顺序给全部图片。单价 ¥0.15 / 次（成功才计费）",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"note_id\": \"6adace6500000000310252ad\"\n}",
@@ -3201,7 +3202,7 @@
           "response": []
         },
         {
-          "name": "POST /weibo/posts/download — 微博下载",
+          "name": "POST /weibo/posts/media/download — 微博媒资下载",
           "request": {
             "method": "POST",
             "header": [
@@ -3211,17 +3212,18 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/weibo/posts/download",
+              "raw": "{{base_url}}/weibo/posts/media/download",
               "host": [
                 "{{base_url}}"
               ],
               "path": [
                 "weibo",
                 "posts",
+                "media",
                 "download"
               ]
             },
-            "description": "微博下载。有视频时只给一条视频，图文按原顺序给全部图片。单价 ¥0.15 / 次（成功才计费）",
+            "description": "微博媒资下载。有视频时只给一条视频，图文按原顺序给全部图片。单价 ¥0.15 / 次（成功才计费）",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"mid\": \"5333611823761312\"\n}",
@@ -5295,7 +5297,7 @@
           "response": []
         },
         {
-          "name": "POST /instagram/posts/download — 帖子下载",
+          "name": "POST /instagram/posts/media/download — 帖子媒资下载",
           "request": {
             "method": "POST",
             "header": [
@@ -5305,17 +5307,18 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/instagram/posts/download",
+              "raw": "{{base_url}}/instagram/posts/media/download",
               "host": [
                 "{{base_url}}"
               ],
               "path": [
                 "instagram",
                 "posts",
+                "media",
                 "download"
               ]
             },
-            "description": "Instagram 帖子下载。有视频时只给一条视频，图文按原顺序给全部图片。单价 ¥0.15 / 次（成功才计费）",
+            "description": "Instagram 帖子媒资下载。有视频时只给一条视频，图文按原顺序给全部图片。单价 ¥0.15 / 次（成功才计费）",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"url\": \"https://www.instagram.com/p/Dfa5-jix5gw/\"\n}",
@@ -5606,7 +5609,7 @@
           "response": []
         },
         {
-          "name": "POST /twitter/posts/download — 帖子下载",
+          "name": "POST /twitter/posts/media/download — 帖子媒资下载",
           "request": {
             "method": "POST",
             "header": [
@@ -5616,17 +5619,18 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/twitter/posts/download",
+              "raw": "{{base_url}}/twitter/posts/media/download",
               "host": [
                 "{{base_url}}"
               ],
               "path": [
                 "twitter",
                 "posts",
+                "media",
                 "download"
               ]
             },
-            "description": "X 帖子下载。有视频时只给一条视频，图文按原顺序给全部图片。单价 ¥0.15 / 次（成功才计费）",
+            "description": "X 帖子媒资下载。有视频时只给一条视频，图文按原顺序给全部图片。单价 ¥0.15 / 次（成功才计费）",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"tweet_id\": \"2121280846183137564\"\n}",
