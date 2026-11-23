@@ -2262,7 +2262,7 @@
             "description": "小红书笔记下载。有视频时只给一条视频，图文按原顺序给全部图片。单价 ¥0.15 / 次（成功才计费）",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"note_id\": \"6a64fdfd000000000c003001\"\n}",
+              "raw": "{\n  \"note_id\": \"6adace6500000000310252ad\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
