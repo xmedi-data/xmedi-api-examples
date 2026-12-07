@@ -577,7 +577,7 @@
             "description": "视频号作品列表。单价 ¥0.15 / 次（成功才计费）",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"channel_id\": \"v2_060000231003b20faec8c6e4811dc1d4c602ee30b0771bbcf220c67926bb76ab7702ac335a53@finder\",\n  \"page\": 1\n}",
+              "raw": "{\n  \"channel_id\": \"v2_060000231003b20faec8c6e4811dc1d4c602ee30b0771bbcf220c67926bb76ab7702ac335a53@finder\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
