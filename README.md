@@ -16,9 +16,9 @@
 
 | 路径 | 内容 |
 |------|------|
-| `examples/python/` | Python 调用示例（仅标准库，零依赖）：快速开始、游标翻页、错误处理、跨平台热搜聚合 |
-| `examples/nodejs/` | Node.js 示例（Node 18+，使用内置 fetch，零依赖） |
-| `examples/php/` | PHP 示例（cURL 扩展） |
+| `examples/python/` | Python 调用示例（仅标准库，零依赖）：快速开始、游标翻页、错误处理、跨平台搜索 |
+| `examples/nodejs/` | Node.js 示例（Node 18+，使用内置 fetch，零依赖）：快速开始、游标翻页、错误处理 |
+| `examples/php/` | PHP 示例（cURL 扩展）：快速开始、游标翻页、错误处理。PHP 示例未在本机验证环境，仅保证语法正确 |
 | `postman/` | Postman Collection，导入后填入 Key 即可调试全部接口 |
 | `openapi/` | OpenAPI 3.0 快照；线上实时版以官网 `openapi.json` 为准 |
 
@@ -47,9 +47,14 @@ php    examples/php/xmedi_quickstart.php     # PHP 8+（cURL）
 进阶示例（Python）：
 
 ```bash
-python examples/python/xmedi_cursor_pagination.py  # 游标翻页：拉完一个账号的全部近期笔记
-python examples/python/xmedi_error_handling.py     # 错误处理：哪些错误码该重试、哪些不该
-python examples/python/xmedi_cross_platform.py     # 跨平台聚合：一次拉微博/抖音/B 站热榜
+python examples/python/xmedi_cursor_pagination.py      # 游标翻页：拉完一个账号的全部近期笔记
+python examples/python/xmedi_error_handling.py         # 错误处理：哪些错误码该重试、哪些不该
+python examples/python/xmedi_cross_platform_search.py  # 跨平台搜索：同一关键词搜小红书/抖音/微博
+
+node examples/nodejs/xmedi_cursor_pagination.mjs       # 翻页与错误处理的 Node.js 版同各一份
+node examples/nodejs/xmedi_error_handling.mjs
+php  examples/php/xmedi_cursor_pagination.php
+php  examples/php/xmedi_error_handling.php
 ```
 
 ## 调用约定
@@ -123,6 +128,7 @@ curl "https://www.xmedi.cn/api/v1/account/balance" \
   -H "X-XMEDI-Key: $XMEDI_API_KEY"
 
 # 微博热搜（按次计费，成功才扣费）
+# 注：这是官方文档示例形态；实际翻页请用 cursor 回传 next_cursor，page 参数会被忽略
 curl -X POST "https://www.xmedi.cn/api/v1/weibo/hot/search" \
   -H "X-XMEDI-Key: $XMEDI_API_KEY" \
   -H "Content-Type: application/json" \
@@ -134,6 +140,32 @@ curl -X POST "https://www.xmedi.cn/api/v1/wechat/articles/detail" \
   -H "Content-Type: application/json" \
   -d '{"url":"http://mp.weixin.qq.com/s?__biz=MjM5MjAxNDM4MA==&mid=2667026902&idx=1&sn=625cd9b1604b0968a3dcb98380a931ff"}'
 ```
+
+## 平台与接口覆盖
+
+OpenAPI 快照共 **250 个操作**，按平台分布：`wechat 43 / zhihu 29 / douyin 26 / xhs 25 / instagram 23 / tiktok 22 / weibo 20 / youtube 18 / bilibili 14 / twitter 13 / kuaishou 12 / toutiao 4 / account 1`。
+
+各平台接口目录页：
+
+- [微信公众号](https://www.xmedi.cn/catalog/wechat) · [视频号（同微信目录）](https://www.xmedi.cn/catalog/wechat) · [抖音](https://www.xmedi.cn/catalog/douyin) · [小红书](https://www.xmedi.cn/catalog/xhs)
+- [微博](https://www.xmedi.cn/catalog/weibo) · [B 站](https://www.xmedi.cn/catalog/bilibili) · [快手](https://www.xmedi.cn/catalog/kuaishou)
+- [TikTok](https://www.xmedi.cn/catalog/tiktok) · [YouTube](https://www.xmedi.cn/catalog/youtube) · [Instagram](https://www.xmedi.cn/catalog/instagram) · [X(Twitter)](https://www.xmedi.cn/catalog/twitter)
+
+值得点名的能力（以契约为准）：小红书蒲公英系列 `/xhs/pgy/*`（博主详情、粉丝画像等 11 个操作）、公众号 `posts/list-pro`（列表直接含阅读数）、知乎热榜 `/zhihu/hot/list`。
+
+## 常见问题
+
+1. **翻页怎么翻？** 列表类接口用游标：首页不传 `cursor`，之后每次原样回传响应里的 `next_cursor`，直到 `has_more=false`。`page` 参数会被忽略，传 `page=2` 返回的还是第一页（契约参数说明里已注明）。演示见 `xmedi_cursor_pagination` 示例。
+2. **报错怎么看？** 网关对业务失败也返回 JSON 且 HTTP 状态可能是 4xx/5xx，要判响应体里的 `code` 而不是 HTTP 状态；`code != 0` 时按 `error_code` 分流处理。哪些该重试见 `xmedi_error_handling` 示例。
+3. **ID 为什么是字符串？** 抖音 `aweme_id` 最长 19 位、视频号 `feed_id` 20 位，都超出 JavaScript 安全整数范围，任何一环当数字解析都会丢精度。全程按字符串处理。
+4. **`id` 和 `aweme_id`/`note_id` 该读哪个？** 列表项里的 `id` 是旧名字段，已标记废弃（2027-01-31 起不再交付）。请读各平台主键：抖音 `aweme_id` / `sec_user_id`、小红书 `note_id` / `user_id`、微博 `mid` 等，旧 `id` 仅作旧数据兜底。
+5. **`publish_time` 是什么格式？** 多数平台是 RFC3339 UTC（`Z` 结尾，北京时间 +8），但微博部分接口返回平台原生格式（如 `12月09日 17:32`）。以实测为准，不要假设统一。
+
+## 相关仓库
+
+- [xmedi-mcp](https://github.com/xmedi-data/xmedi-mcp)：MCP 服务端，让 AI 助手直接调用这些接口
+- [xmedi-skills](https://github.com/xmedi-data/xmedi-skills)：Agent Skills，配套 MCP 的操作规程
+- [xmedi-wechat-monitor](https://github.com/xmedi-data/xmedi-wechat-monitor) / [xmedi-channels-monitor](https://github.com/xmedi-data/xmedi-channels-monitor) / [xmedi-douyin-monitor](https://github.com/xmedi-data/xmedi-douyin-monitor) / [xmedi-xhs-monitor](https://github.com/xmedi-data/xmedi-xhs-monitor)：四个平台的更新监控完整实现
 
 ## Postman
 
