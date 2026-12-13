@@ -16,7 +16,7 @@
 
 | 路径 | 内容 |
 |------|------|
-| `examples/python/` | Python 调用示例（仅标准库，零依赖） |
+| `examples/python/` | Python 调用示例（仅标准库，零依赖）：快速开始、游标翻页、错误处理、跨平台热搜聚合 |
 | `examples/nodejs/` | Node.js 示例（Node 18+，使用内置 fetch，零依赖） |
 | `examples/php/` | PHP 示例（cURL 扩展） |
 | `postman/` | Postman Collection，导入后填入 Key 即可调试全部接口 |
@@ -44,6 +44,14 @@ node   examples/nodejs/xmedi_quickstart.mjs  # Node.js 18+
 php    examples/php/xmedi_quickstart.php     # PHP 8+（cURL）
 ```
 
+进阶示例（Python）：
+
+```bash
+python examples/python/xmedi_cursor_pagination.py  # 游标翻页：拉完一个账号的全部近期笔记
+python examples/python/xmedi_error_handling.py     # 错误处理：哪些错误码该重试、哪些不该
+python examples/python/xmedi_cross_platform.py     # 跨平台聚合：一次拉微博/抖音/B 站热榜
+```
+
 ## 调用约定
 
 | 项 | 值 |
@@ -54,6 +62,12 @@ php    examples/php/xmedi_quickstart.php     # PHP 8+（cURL）
 | 计费 | 按次计费，只有 `code = 0`（调用成功）才扣费；参数错误、余额不足、限流、服务异常均不扣费 |
 | 余额查询 | `GET /api/v1/account/balance`，免费 |
 | 产品目录 | `GET /api/v1/catalog`，免费，返回全部在售接口、单价与限流 |
+
+补充说明：
+
+- `https://api.xmedi.cn/api/v1` 与 `https://www.xmedi.cn/api/v1` 都可以调用，任选其一。
+- **翻页用 `cursor`**：列表类接口首页不传 cursor，之后每次回传响应里的 `next_cursor`，直到 `has_more=false`。`page` 参数在多数接口会被忽略（官方参数说明里已注明），不要用它翻页。游标翻页示例见 `examples/python/xmedi_cursor_pagination.py`。
+- 部分接口返回里的 `id` 字段已标记废弃（2027-01-31 起不再交付），请读各平台主键字段：抖音 `aweme_id` / `sec_user_id`、小红书 `note_id` / `user_id`、微博 `mid` 等。废弃字段在 OpenAPI 快照里带 `deprecated: true` 标记。
 
 ### 响应结构
 
