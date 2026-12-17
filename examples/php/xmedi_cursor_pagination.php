@@ -57,7 +57,7 @@ function main(): void
         }
         $result = xmedi_post("/xhs/users/notes", $body, $API_KEY);
         if (($result["code"] ?? -1) !== 0) {
-            echo "第 {$pageNo} 页失败 error_code=" . ($result["error_code"] ?? "UNKNOWN") . "（本次未扣费，翻页中止）\n";
+            echo "第 {$pageNo} 页失败 error_code=" . ($result["error_code"] ?? "UNKNOWN") . "（翻页中止）\n";
             break;
         }
         $data = $result["data"] ?? [];

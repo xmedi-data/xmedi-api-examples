@@ -34,7 +34,7 @@ async function* iterUserNotes(userId, maxPages = 5) {
     if (cursor) body.cursor = cursor;
     const result = await xmediPost("/xhs/users/notes", body);
     if (result.code !== 0) {
-      console.log(`第 ${pageNo} 页失败 error_code=${result.error_code}（本次未扣费，翻页中止）`);
+      console.log(`第 ${pageNo} 页失败 error_code=${result.error_code}（翻页中止）`);
       return;
     }
     const data = result.data || {};

@@ -13,7 +13,7 @@ async function xmediGet(path) {
   const resp = await fetch(BASE_URL + path, {
     headers: { "X-XMEDI-Key": API_KEY },
   });
-  // 业务失败时网关同样返回 JSON（code !== 0），失败不扣费
+  // 业务失败时网关同样返回 JSON（code !== 0）
   return resp.json();
 }
 
@@ -36,7 +36,7 @@ async function main() {
     process.exit(1);
   }
 
-  // 1) 查询余额：免费，先确认 Key 可用
+  // 1) 查询余额，先确认 Key 可用
   const balance = await xmediGet("/account/balance");
   console.log("【余额查询】", JSON.stringify(balance));
   if (balance.code !== 0) {
@@ -44,7 +44,7 @@ async function main() {
     process.exit(1);
   }
 
-  // 2) 调用数据接口：按次计费，code === 0 才扣费
+  // 2) 调用数据接口（微博热搜）
   const result = await xmediPost("/weibo/hot/search", { page: 1 });
   if (result.code === 0) {
     const meta = result.meta ?? {};
@@ -53,12 +53,12 @@ async function main() {
       .map((key) => `${key}=${meta[key]}`)
       .join(" ");
     console.log(
-      `【微博热搜】成功 cost_fen=${meta.cost_fen} balance_fen=${meta.balance_fen}${lineage ? " " + lineage : ""}`
+      `【微博热搜】成功 request_id=${meta.request_id}${lineage ? " " + lineage : ""}`
     );
     console.log(JSON.stringify(result.data, null, 2));
   } else {
     console.log(
-      `【微博热搜】失败 error_code=${result.error_code} message=${result.message}（本次未扣费）`
+      `【微博热搜】失败 error_code=${result.error_code} message=${result.message}`
     );
   }
 }

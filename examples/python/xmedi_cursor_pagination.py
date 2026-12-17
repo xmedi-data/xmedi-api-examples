@@ -47,7 +47,7 @@ def iter_user_notes(user_id: str, max_pages: int = 5):
             body["cursor"] = cursor
         result = xmedi_post("/xhs/users/notes", body)
         if result.get("code") != 0:
-            print(f"第 {page_no} 页失败 error_code={result.get('error_code')}（本次未扣费，翻页中止）")
+            print(f"第 {page_no} 页失败 error_code={result.get('error_code')}（翻页中止）")
             return
         data = result.get("data") or {}
         items = data.get("items") or []

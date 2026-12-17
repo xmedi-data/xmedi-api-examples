@@ -6,7 +6,7 @@
 - 三个平台的搜索接口入参一致（keyword 必填），返回结构一致（data.items[]），一套代码就能遍历。
 - 字段差异要按平台处理：作者都是 author.name，但时间格式不同——小红书/抖音是 RFC3339 UTC，
   微博是平台原生格式（如「12月09日 17:32」），不要假设统一。
-- 单平台失败不影响其他平台（失败不扣费，打印错误继续）。
+- 单平台失败不影响其他平台（打印错误继续）。
 
 依赖：Python 3.8+，仅标准库，零第三方依赖。
 用法：
@@ -62,7 +62,7 @@ def main() -> None:
     for name, path in PLATFORMS:
         result = xmedi_post(path, {"keyword": keyword})
         if result.get("code") != 0:
-            print(f"{name:<6} 查询失败 error_code={result.get('error_code')}（本次未扣费，跳过该平台）")
+            print(f"{name:<6} 查询失败 error_code={result.get('error_code')}（跳过该平台）")
             continue
         items = (result.get("data") or {}).get("items") or []
         if not items:

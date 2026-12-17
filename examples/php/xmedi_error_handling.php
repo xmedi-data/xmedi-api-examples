@@ -4,7 +4,7 @@
  *
  * - UNAUTHORIZED / VALIDATION_ERROR / INSUFFICIENT_BALANCE：不要重试，重试也是同样的结果。
  * - RATE_LIMITED / INTERNAL_ERROR / UPSTREAM_ERROR / 网络错误：可以隔几秒重试，建议最多 2～3 次。
- * - 所有失败都不扣费（code != 0 时 cost_fen 为 0），重试没有额外成本，但要控制频率。
+ * - 重试请控制频率。
  * - meta.request_id 建议记进日志：排查问题时凭它可以定位到具体一次调用。
  *
  * 依赖：PHP 8+（cURL 扩展）。
@@ -78,7 +78,7 @@ function main(): void
     $bad = xmedi_post("/xhs/users/notes", [], $API_KEY);
     echo "  code=" . ($bad["code"] ?? "?") . " error_code=" . ($bad["error_code"] ?? "?")
         . " message=" . ($bad["message"] ?? "") . "\n";
-    echo "  cost_fen=" . ($bad["meta"]["cost_fen"] ?? "?") . "（失败不扣费）\n";
+    echo "  request_id=" . ($bad["meta"]["request_id"] ?? "?") . "（建议记入日志）\n";
 
     // 2) 正常调用，演示成功路径与 request_id 记录
     echo "\n【正常调用】微博热搜榜：\n";

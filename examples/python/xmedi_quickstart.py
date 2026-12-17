@@ -51,13 +51,13 @@ def main() -> None:
     if not API_KEY:
         sys.exit("请先设置环境变量 XMEDI_API_KEY（控制台创建：https://www.xmedi.cn/console）")
 
-    # 1) 查询余额：免费，先确认 Key 可用
+    # 1) 查询余额，先确认 Key 可用
     balance = xmedi_get("/account/balance")
     print("【余额查询】", json.dumps(balance, ensure_ascii=False))
     if balance.get("code") != 0:
         sys.exit("Key 无效，请到控制台检查：https://www.xmedi.cn/console")
 
-    # 2) 调用数据接口：按次计费，code=0 才扣费，失败不扣费
+    # 2) 调用数据接口（微博热搜）
     result = xmedi_post("/weibo/hot/search", {"page": 1})
     if result.get("code") == 0:
         meta = result.get("meta", {})
@@ -67,11 +67,11 @@ def main() -> None:
             if meta.get(key) not in (None, "")
         )
         extra = f" {lineage}" if lineage else ""
-        print(f"【微博热搜】成功 cost_fen={meta.get('cost_fen')} balance_fen={meta.get('balance_fen')}{extra}")
+        print(f"【微博热搜】成功 request_id={meta.get('request_id')}{extra}")
         print(json.dumps(result["data"], ensure_ascii=False, indent=2))
     else:
         print(f"【微博热搜】失败 error_code={result.get('error_code')} "
-              f"message={result.get('message')}（本次未扣费）")
+              f"message={result.get('message')}")
 
 
 if __name__ == "__main__":

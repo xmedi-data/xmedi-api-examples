@@ -2,7 +2,7 @@
 
 [极媒数据（Xmedi Data）](https://www.xmedi.cn/)是面向开发者与企业的新媒体数据服务平台，提供微信公众号、视频号、抖音、小红书、快手、微博、B 站、头条、知乎等主流平台的数据 API，以及 TikTok、YouTube、Instagram、X 数据接口、账号动态推送和企业级数据解决方案。
 
-平台支持统一 API 接入、标准 JSON 响应、按次计费，调用成功才扣费。适用于新媒体舆情监测、竞品分析、矩阵账号管理、企业数据看板、BI、知识库和智能体。同时提供企业级数据定制、数据湖和私有化对接。
+平台支持统一 API 接入、标准 JSON 响应。适用于新媒体舆情监测、竞品分析、矩阵账号管理、企业数据看板、BI、知识库和智能体。同时提供企业级数据定制、数据湖和私有化对接。
 
 本仓库提供可直接运行的调用示例与接口描述文件。
 
@@ -64,9 +64,8 @@ php  examples/php/xmedi_error_handling.php
 | Base URL | `https://www.xmedi.cn/api/v1` |
 | 鉴权 | 请求头 `X-XMEDI-Key: <你的 Key>`，同时兼容 `Authorization: Bearer <Key>` |
 | 数据接口 | 一律 `POST`，请求体为 JSON 对象 |
-| 计费 | 按次计费，只有 `code = 0`（调用成功）才扣费；参数错误、余额不足、限流、服务异常均不扣费 |
-| 余额查询 | `GET /api/v1/account/balance`，免费 |
-| 产品目录 | `GET /api/v1/catalog`，免费，返回全部在售接口、单价与限流 |
+| 余额查询 | `GET /api/v1/account/balance` |
+| 产品目录 | `GET /api/v1/catalog`，返回全部在售接口目录与限流 |
 
 补充说明：
 
@@ -76,7 +75,7 @@ php  examples/php/xmedi_error_handling.php
 
 ### 响应结构
 
-成功。`meta` 除计费字段外带数据血缘：`observation_id` 是观测编号，同一次观测被复用时不变，用来去重；`observed_at` 是观测时间（UTC），只在 `basis` 为 `reused` 时停在第一次采集的时刻；`basis` 取 `collected`（本次实时获取）、`reused`（复用近期同参数结果）或 `held`（来自已存数据）；`contract_rev` 是字段契约版本；`origin` 固定为 `xmedi.cn`。
+成功。`meta` 带数据血缘：`observation_id` 是观测编号，同一次观测被复用时不变，用来去重；`observed_at` 是观测时间（UTC），只在 `basis` 为 `reused` 时停在第一次采集的时刻；`basis` 取 `collected`（本次实时获取）、`reused`（复用近期同参数结果）或 `held`（来自已存数据）；`contract_rev` 是字段契约版本；`origin` 固定为 `xmedi.cn`；`request_id` 是本次调用的唯一编号，排查问题时凭它可以定位到具体一次调用。
 
 ```json
 {
@@ -85,8 +84,6 @@ php  examples/php/xmedi_error_handling.php
   "data": {},
   "meta": {
     "request_id": "req_xxx",
-    "cost_fen": 15,
-    "balance_fen": 985,
     "observation_id": "01JCX7Q2M4T8K3N5P6R9S0V1WZ",
     "observed_at": "2026-11-11T08:30:12.345Z",
     "basis": "collected",
@@ -96,7 +93,7 @@ php  examples/php/xmedi_error_handling.php
 }
 ```
 
-失败（不扣费）。`meta` 只有 `request_id`、`cost_fen`、`balance_fen`，不含血缘字段。服务侧失败的 `error_code` 为 `INTERNAL_ERROR`。余额查询 `GET /account/balance` 没有 `meta` 信封。
+失败。`meta` 只回 `request_id`，不含血缘字段。服务侧失败的 `error_code` 为 `INTERNAL_ERROR`。余额查询 `GET /account/balance` 没有 `meta` 信封。
 
 ```json
 {
@@ -104,7 +101,7 @@ php  examples/php/xmedi_error_handling.php
   "error_code": "UNAUTHORIZED",
   "message": "API Key 无效",
   "data": {},
-  "meta": { "request_id": "req_xxx", "cost_fen": 0, "balance_fen": 0 }
+  "meta": { "request_id": "req_xxx" }
 }
 ```
 
@@ -123,11 +120,11 @@ php  examples/php/xmedi_error_handling.php
 ## curl 示例
 
 ```bash
-# 查询余额（免费）
+# 查询余额
 curl "https://www.xmedi.cn/api/v1/account/balance" \
   -H "X-XMEDI-Key: $XMEDI_API_KEY"
 
-# 微博热搜（按次计费，成功才扣费）
+# 微博热搜
 # 注：这是官方文档示例形态；实际翻页请用 cursor 回传 next_cursor，page 参数会被忽略
 curl -X POST "https://www.xmedi.cn/api/v1/weibo/hot/search" \
   -H "X-XMEDI-Key: $XMEDI_API_KEY" \

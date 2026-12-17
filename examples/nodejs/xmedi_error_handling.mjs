@@ -4,7 +4,7 @@
  *
  * - UNAUTHORIZED / VALIDATION_ERROR / INSUFFICIENT_BALANCE：不要重试，重试也是同样的结果。
  * - RATE_LIMITED / INTERNAL_ERROR / UPSTREAM_ERROR / 网络错误：可以隔几秒重试，建议最多 2～3 次。
- * - 所有失败都不扣费（code != 0 时 cost_fen 为 0），重试没有额外成本，但要控制频率。
+ * - 重试请控制频率。
  * - meta.request_id 建议记进日志：排查问题时凭它可以定位到具体一次调用。
  *
  * 依赖：Node.js 18+（内置 fetch），零第三方依赖。
@@ -62,7 +62,7 @@ async function main() {
   console.log("【参数错误示例】调用 /xhs/users/notes 但不传 user_id / share_url：");
   const bad = await xmediPost("/xhs/users/notes", {});
   console.log(`  code=${bad.code} error_code=${bad.error_code} message=${bad.message}`);
-  console.log(`  cost_fen=${(bad.meta || {}).cost_fen}（失败不扣费）`);
+  console.log(`  request_id=${(bad.meta || {}).request_id}（建议记入日志）`);
 
   // 2) 正常调用，演示成功路径与 request_id 记录
   console.log("\n【正常调用】微博热搜榜：");
