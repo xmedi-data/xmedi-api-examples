@@ -70,7 +70,7 @@ php  examples/php/xmedi_error_handling.php
 补充说明：
 
 - `https://api.xmedi.cn/api/v1` 与 `https://www.xmedi.cn/api/v1` 都可以调用，任选其一。
-- **翻页用 `cursor`**：列表类接口首页不传 cursor，之后每次回传响应里的 `next_cursor`，直到 `has_more=false`。`page` 参数在多数接口会被忽略（官方参数说明里已注明），不要用它翻页。游标翻页示例见 `examples/python/xmedi_cursor_pagination.py`。
+- **翻页用 `cursor`**：列表类接口首页不传 cursor，之后每次回传响应里的 `next_cursor`，直到 `has_more=false`。`page` 参数在多数接口会被忽略（官方参数说明里已注明），不要用它翻页。抖音视频搜索的旧纯数字游标已失效，接口会要求从第一页重新获取。游标翻页示例见 `examples/python/xmedi_cursor_pagination.py`。
 - 部分接口返回里的 `id` 字段已标记废弃（2027-01-31 起不再交付），请读各平台主键字段：抖音 `aweme_id` / `sec_user_id`、小红书 `note_id` / `user_id`、微博 `mid` 等。废弃字段在 OpenAPI 快照里带 `deprecated: true` 标记。
 
 ### 响应结构
@@ -140,7 +140,7 @@ curl -X POST "https://www.xmedi.cn/api/v1/wechat/articles/detail" \
 
 ## 平台与接口覆盖
 
-OpenAPI 快照共 **250 个操作**，按平台分布：`wechat 43 / zhihu 29 / douyin 26 / xhs 25 / instagram 23 / tiktok 22 / weibo 20 / youtube 18 / bilibili 14 / twitter 13 / kuaishou 12 / toutiao 4 / account 1`。
+OpenAPI 快照共 **251 个操作**，按平台分布：`wechat 43 / zhihu 29 / douyin 26 / xhs 25 / instagram 23 / tiktok 22 / weibo 20 / youtube 18 / bilibili 14 / twitter 13 / kuaishou 12 / toutiao 4 / account 2`。
 
 各平台接口目录页：
 
